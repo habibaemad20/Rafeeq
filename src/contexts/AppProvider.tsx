@@ -90,7 +90,12 @@ export function AppProvider({ children }: { children: ReactNode }) {
       setUser(toUser(data.session?.user))
       setAuthReady(true)
     })
-    const { data } = supabase.auth.onAuthStateChange((_event, session) => setUser(toUser(session?.user)))
+const { data } = supabase.auth.onAuthStateChange((event, session) => {
+  setUser(toUser(session?.user))
+  if (event === 'PASSWORD_RECOVERY' && window.location.pathname !== '/reset-password') {
+    window.location.replace('/reset-password')
+  }
+})
     return () => data.subscription.unsubscribe()
   }, [])
 
