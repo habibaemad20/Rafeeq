@@ -207,6 +207,19 @@ export const ar = {
   emptyProjects: 'لا توجد مشاريع بعد. ابدأ بمشروعك الأول!',
   emptyTasks: 'لا توجد مهام هنا بعد.',
   offline: 'لا يوجد اتصال بالإنترنت. قد لا تُحفظ تغييراتك.',
+    forgotLink: 'نسيت كلمة المرور؟',
+  fpTitle: 'استعادة كلمة المرور',
+  fpText: 'اكتب بريدك الإلكتروني وسنرسل لك رابطًا لإعادة تعيين كلمة المرور.',
+  fpEmail: 'البريد الإلكتروني',
+  fpSend: 'أرسل الرابط',
+  fpSent: 'إذا كان هذا البريد مسجّلًا، فقد أرسلنا إليه رابط الاستعادة. تحقق من بريدك.',
+  fpBack: 'العودة لتسجيل الدخول',
+  fpNewTitle: 'اختر كلمة مرور جديدة',
+  fpNewPassword: 'كلمة المرور الجديدة',
+  fpSave: 'حفظ كلمة المرور',
+  fpShort: 'كلمة المرور يجب ألا تقل عن 8 أحرف.',
+  fpDone: 'تم تحديث كلمة المرور',
+  fpInvalid: 'الرابط غير صالح أو انتهت صلاحيته. اطلب رابطًا جديدًا.',
 }
 
 export type Key = keyof typeof ar
@@ -425,6 +438,19 @@ export const en: Record<Key, string> = {
   emptyProjects: 'No projects yet. Start with your first one!',
   emptyTasks: 'No tasks here yet.',
   offline: 'You are offline. Your changes may not be saved.',
+    forgotLink: 'نسيت كلمة المرور؟',
+  fpTitle: 'استعادة كلمة المرور',
+  fpText: 'اكتب بريدك الإلكتروني وسنرسل لك رابطًا لإعادة تعيين كلمة المرور.',
+  fpEmail: 'البريد الإلكتروني',
+  fpSend: 'أرسل الرابط',
+  fpSent: 'إذا كان هذا البريد مسجّلًا، فقد أرسلنا إليه رابط الاستعادة. تحقق من بريدك.',
+  fpBack: 'العودة لتسجيل الدخول',
+  fpNewTitle: 'اختر كلمة مرور جديدة',
+  fpNewPassword: 'كلمة المرور الجديدة',
+  fpSave: 'حفظ كلمة المرور',
+  fpShort: 'كلمة المرور يجب ألا تقل عن 8 أحرف.',
+  fpDone: 'تم تحديث كلمة المرور',
+  fpInvalid: 'الرابط غير صالح أو انتهت صلاحيته. اطلب رابطًا جديدًا.',
 }
 
 export const dictionaries: Record<Lang, Partial<Record<Key, string>>> = { ar, en, fr, es }

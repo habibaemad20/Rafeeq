@@ -32,6 +32,9 @@ export default function Login() {
       <form onSubmit={submit} noValidate>
         <Field label={t('email')} name="email" type="email" autoComplete="email" dir="ltr" value={email} onChange={(e) => setEmail(e.target.value)} />
         <Field label={t('password')} name="password" type="password" autoComplete="current-password" dir="ltr" value={pw} onChange={(e) => setPw(e.target.value)} error={err ? t(err) : undefined} />
+        <div className="mb-4 text-end">
+          <Link to="/forgot-password" className="text-sm font-bold underline">{t('forgotLink')}</Link>
+        </div>
         <button className="btn w-full disabled:opacity-60" disabled={busy}>{busy ? '…' : t('login')}</button>
       </form>
       <p className="mt-4 text-sm">
