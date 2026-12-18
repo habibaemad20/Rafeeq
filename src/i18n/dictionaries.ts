@@ -201,6 +201,12 @@ export const ar = {
   toastAdded: 'تمت الإضافة',
   toastDeleted: 'تم الحذف',
   toastDone: 'أحسنت! أنجزت مهمة',
+    notFoundTitle: 'هذه الصفحة غير موجودة',
+  notFoundText: 'ربما الرابط غير صحيح أو تم نقل الصفحة.',
+  backHome: 'العودة للرئيسية',
+  emptyProjects: 'لا توجد مشاريع بعد. ابدأ بمشروعك الأول!',
+  emptyTasks: 'لا توجد مهام هنا بعد.',
+  offline: 'لا يوجد اتصال بالإنترنت. قد لا تُحفظ تغييراتك.',
 }
 
 export type Key = keyof typeof ar
@@ -413,6 +419,12 @@ export const en: Record<Key, string> = {
   toastAdded: 'Added',
   toastDeleted: 'Deleted',
   toastDone: 'Nice! Task completed',
+    notFoundTitle: 'Page not found',
+  notFoundText: 'The link may be wrong, or the page has moved.',
+  backHome: 'Back to home',
+  emptyProjects: 'No projects yet. Start with your first one!',
+  emptyTasks: 'No tasks here yet.',
+  offline: 'You are offline. Your changes may not be saved.',
 }
 
 export const dictionaries: Record<Lang, Partial<Record<Key, string>>> = { ar, en, fr, es }

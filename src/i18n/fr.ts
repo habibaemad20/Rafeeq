@@ -199,4 +199,10 @@ export const fr: Partial<Record<Key, string>> = {
   toastAdded: 'Ajouté',
   toastDeleted: 'Supprimé',
   toastDone: 'Bravo ! Tâche terminée',
+    notFoundTitle: 'Page not found',
+  notFoundText: 'The link may be wrong, or the page has moved.',
+  backHome: 'Back to home',
+  emptyProjects: 'No projects yet. Start with your first one!',
+  emptyTasks: 'No tasks here yet.',
+  offline: 'You are offline. Your changes may not be saved.',
 }
