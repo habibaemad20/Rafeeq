@@ -1,16 +1,18 @@
 import { useEffect, useState } from 'react'
 import type { ReactNode } from 'react'
 import { LanguageContext } from './context'
-import { dictionaries } from './dictionaries'
+import { RTL, dictionaries, en, languages } from './dictionaries'
 import type { Key, Lang } from './dictionaries'
 
-const RTL = ['ar', 'he', 'fa', 'ur']
+function initial(): Lang {
+  const saved = localStorage.getItem('lang')
+  if (languages.some((l) => l.code === saved)) return saved as Lang
+  const nav = navigator.language.slice(0, 2)
+  return languages.find((l) => l.code === nav)?.code ?? 'ar'
+}
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [lang, setLang] = useState<Lang>(() => {
-    const v = localStorage.getItem('lang')
-    return v && v in dictionaries ? (v as Lang) : 'ar'
-  })
+  const [lang, setLang] = useState<Lang>(initial)
 
   useEffect(() => {
     document.documentElement.lang = lang
@@ -18,7 +20,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     localStorage.setItem('lang', lang)
   }, [lang])
 
-  const t = (key: Key) => dictionaries[lang][key] ?? dictionaries.en[key]
+  const t = (key: Key): string => dictionaries[lang][key] ?? en[key] ?? key
 
   return <LanguageContext.Provider value={{ lang, setLang, t }}>{children}</LanguageContext.Provider>
 }
