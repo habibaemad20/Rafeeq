@@ -1,6 +1,6 @@
 import type { Task } from '../types'
 
-export const uid = () => crypto.randomUUID()
+export const uid = (): string => crypto.randomUUID()
 export const todayISO = () => new Date().toISOString().slice(0, 10)
 import type { Lang } from '../i18n/dictionaries'
 export function addDays(n: number): string {
