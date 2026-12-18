@@ -5,7 +5,7 @@ export interface User {
   id: string
   name: string
   email: string
-  hash: string
+  
 }
 
 export interface Project {

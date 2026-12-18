@@ -6,6 +6,7 @@ export interface AppCtx {
   user: User | null
   projects: Project[]
   tasks: Task[]
+    loading: boolean
   signup: (name: string, email: string, password: string) => Promise<Key | null>
   login: (email: string, password: string) => Promise<Key | null>
   logout: () => void
