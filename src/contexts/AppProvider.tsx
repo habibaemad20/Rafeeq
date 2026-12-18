@@ -3,7 +3,7 @@ import type { ReactNode } from 'react'
 import type { User as AuthUser } from '@supabase/supabase-js'
 import { useLang } from '../i18n/useLang'
 import { supabase } from '../lib/supabase'
-import { addDays, uid } from '../lib/utils'
+import { uid } from '../lib/utils'
 import type { Priority, Project, Status, Task, User } from '../types'
 import { AppContext } from './app'
 import type { AppCtx } from './app'
@@ -150,18 +150,18 @@ export function AppProvider({ children }: { children: ReactNode }) {
         if (data.user?.identities?.length === 0) return 'errExists'
         if (!data.session || !data.user) return 'errConfirm'
 
-        const { data: p } = await supabase
-          .from('projects')
-          .insert({ name: t('seedProject'), color: '#ffa69e' })
-          .select()
-          .single()
-        if (p) {
-          await supabase.from('tasks').insert([
-            { project_id: p.id, title: t('seedT1'), priority: 2, status: 1, due: addDays(1) },
-            { project_id: p.id, title: t('seedT2'), priority: 1, status: 0, due: addDays(3) },
-            { project_id: p.id, title: t('seedT3'), priority: 0, status: 0 },
-          ])
-        }
+        // const { data: p } = await supabase
+        //   .from('projects')
+        //   .insert({ name: t('seedProject'), color: '#ffa69e' })
+        //   .select()
+        //   .single()
+        // if (p) {
+        //   await supabase.from('tasks').insert([
+        //     { project_id: p.id, title: t('seedT1'), priority: 2, status: 1, due: addDays(1) },
+        //     { project_id: p.id, title: t('seedT2'), priority: 1, status: 0, due: addDays(3) },
+        //     { project_id: p.id, title: t('seedT3'), priority: 0, status: 0 },
+        //   ])
+        // }
         await refresh(data.user.id)
         return null
       } finally {

@@ -6,9 +6,9 @@ import TaskDialog from '../components/TaskDialog'
 import { useApp } from '../contexts/app'
 import { useLang } from '../i18n/useLang'
 import { burstFrom } from '../lib/confetti'
-import { addDays, formatDate, isOverdue, todayISO } from '../lib/utils'
+import { LOCALES, addDays, formatDate, isOverdue, todayISO } from '../lib/utils'
 import type { Task } from '../types'
-import { LOCALES } from '../lib/utils'
+import Companion from '../components/Companion'
 const statusKey = ['s0', 's1', 's2'] as const
 const priorityKey = ['pr0', 'pr1', 'pr2'] as const
 const PAGE = 10
@@ -90,7 +90,7 @@ export default function Tasks() {
             {rows.map((x) => {
               const p = projects.find((y) => y.id === x.projectId)
               return (
-                <tr key={x.id} className="border-t border-[#e6dcbd]">
+               <tr key={x.id} className="border-t border-line"> 
                   <td className="px-3 py-2 font-semibold">
                     <span className={x.status === 2 ? 'text-slate line-through' : ''}>{x.title}</span>
                   </td>
@@ -136,7 +136,16 @@ export default function Tasks() {
             })}
           </tbody>
         </table>
-        {!rows.length && <p className="p-6 text-center text-slate">{query ? t('noMatch') : t('noTasks')}</p>}
+     {!rows.length &&
+  (tasks.length === 0 ? (
+    <div className="flex flex-col items-center px-6 py-10 text-center">
+      <Companion className="w-32" />
+      <p className="mb-4 mt-2 font-bold">{t('noTasks')}</p>
+      <button className="btn" onClick={() => setDlg({})}>{t('newTask')}</button>
+    </div>
+  ) : (
+    <p className="p-6 text-center text-slate">{t('noMatch')}</p>
+  ))}
       </div>
 
       {pages > 1 && (

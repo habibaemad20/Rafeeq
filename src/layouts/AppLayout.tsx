@@ -15,11 +15,11 @@ export default function AppLayout() {
   }, [])
 
   return (
-    <div className="min-h-screen md:flex">
+    <div className="min-h-dvh lg:flex">
       <Sidebar open={drawer} collapsed={collapsed} onClose={() => setDrawer(false)} />
       <div className="min-w-0 flex-1">
         <Topbar onMenu={() => setDrawer(true)} onToggle={() => setCollapsed((c) => !c)} />
-        <main className="mx-auto max-w-6xl px-4 pb-16 pt-5">
+        <main className="mx-auto max-w-6xl px-4 pb-16 pt-5 sm:px-6">
           <Outlet />
         </main>
       </div>
