@@ -1,6 +1,7 @@
-const colors = ['var(--color-coral)', 'var(--color-mint)', 'var(--color-sky)', '#f6e9b4', '#5e6472']
+const colors = ['#ffa69e', '#b8f2e6', '#aed9e0', '#f6e9b4', '#5e6472']
 
-export function burst(x: number, y: number): void {
+export function burst(x: number, y: number, text?: string): void {
+  window.dispatchEvent(new CustomEvent('rafeeq-cheer', { detail: { x, text } }))
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
   for (let i = 0; i < 18; i++) {
     const el = document.createElement('i')
@@ -23,7 +24,7 @@ export function burst(x: number, y: number): void {
   }
 }
 
-export function burstFrom(el: Element): void {
+export function burstFrom(el: Element, text?: string): void {
   const r = el.getBoundingClientRect()
-  burst(r.left + r.width / 2, r.top + r.height / 2)
+  burst(r.left + r.width / 2, r.top + r.height / 2, text)
 }

@@ -1,8 +1,9 @@
 import { ArrowLeft, ChevronLeft, ChevronRight, Pencil, Plus, Trash2, TriangleAlert } from 'lucide-react'
 import { useState } from 'react'
 import type { DragEvent } from 'react'
-import { Link, Navigate, useParams } from 'react-router-dom'
+import { Link, Navigate, useNavigate, useParams } from 'react-router-dom'
 import ConfirmDialog from '../components/ConfirmDialog'
+import ProjectDialog from '../components/ProjectDialog'
 import TaskDialog from '../components/TaskDialog'
 import { useApp } from '../contexts/app'
 import { useLang } from '../i18n/useLang'
@@ -17,11 +18,14 @@ const prioBar = ['border-s-[#8fe0cf]', 'border-s-[#f2c879]', 'border-s-[#ff7f73]
 
 export default function ProjectDetail() {
   const { id } = useParams()
+  const navigate = useNavigate()
   const { t, lang } = useLang()
-  const { projects, tasks, updateTask, deleteTask } = useApp()
+  const { projects, tasks, updateTask, deleteTask, deleteProject } = useApp()
   const [prio, setPrio] = useState('')
   const [dlg, setDlg] = useState<{ task?: Task } | null>(null)
   const [del, setDel] = useState<Task | null>(null)
+  const [editProject, setEditProject] = useState(false)
+  const [delProject, setDelProject] = useState(false)
   const [over, setOver] = useState<number | null>(null)
 
   const project = projects.find((p) => p.id === id)
@@ -55,12 +59,18 @@ export default function ProjectDetail() {
 
       <section className="card">
         <div className="flex flex-wrap items-center gap-3">
-          <span className="size-5 rounded-full border-2 border-slate" style={{ background: project.color }} />
-          <h1 className="me-auto text-3xl font-bold">{project.name}</h1>
+          <span className="size-5 shrink-0 rounded-full border-2 border-slate" style={{ background: project.color }} />
+          <h1 className="me-auto min-w-0 break-words text-3xl font-bold">{project.name}</h1>
           <select className="field w-auto" aria-label={t('allPriorities')} value={prio} onChange={(e) => setPrio(e.target.value)}>
             <option value="">{t('allPriorities')}</option>
             {priorityKey.map((k, i) => <option key={k} value={i}>{t(k)}</option>)}
           </select>
+          <button className="btn btn-ghost inline-flex items-center gap-1" onClick={() => setEditProject(true)}>
+            <Pencil size={16} /> {t('edit')}
+          </button>
+          <button className="btn btn-ghost inline-flex items-center gap-1" onClick={() => setDelProject(true)}>
+            <Trash2 size={16} /> {t('remove')}
+          </button>
           <button className="btn inline-flex items-center gap-1" onClick={() => setDlg({})}>
             <Plus size={18} /> {t('newTask')}
           </button>
@@ -102,7 +112,7 @@ export default function ProjectDetail() {
                     onDragStart={(e) => e.dataTransfer.setData('text/plain', x.id)}
                     className={`animate-pop cursor-grab rounded-2xl border-2 border-s-8 border-slate bg-card p-3 shadow-[3px_3px_0_var(--color-slate)] active:cursor-grabbing ${prioBar[x.priority]}`}
                   >
-                    <p className="font-semibold">{x.title}</p>
+                    <p className="break-words font-semibold">{x.title}</p>
                     <p className="mt-2 flex flex-wrap gap-1.5 text-xs">
                       <span className="chip">{t(priorityKey[x.priority])}</span>
                       <span className={`chip inline-flex items-center gap-1 ${isOverdue(x) ? 'bg-coral!' : ''}`}>
@@ -137,6 +147,17 @@ export default function ProjectDetail() {
 
       {dlg && <TaskDialog task={dlg.task} projectId={project.id} onClose={() => setDlg(null)} />}
       {del && <ConfirmDialog text={t('confirmTask')} onConfirm={() => deleteTask(del.id)} onClose={() => setDel(null)} />}
+      {editProject && <ProjectDialog project={project} onClose={() => setEditProject(false)} />}
+      {delProject && (
+        <ConfirmDialog
+          text={t('confirmProject')}
+          onConfirm={() => {
+            deleteProject(project.id)
+            navigate('/projects', { replace: true })
+          }}
+          onClose={() => setDelProject(false)}
+        />
+      )}
     </div>
   )
 }

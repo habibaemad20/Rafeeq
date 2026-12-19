@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Outlet } from 'react-router-dom'
+import Roamer from '../components/Roamer'
 import Sidebar from '../components/Sidebar'
 import Topbar from '../components/Topbar'
 
@@ -23,6 +24,7 @@ export default function AppLayout() {
           <Outlet />
         </main>
       </div>
+      <Roamer />
     </div>
   )
 }

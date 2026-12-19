@@ -224,3 +224,8 @@ body {
 [data-theme="dark"] circle[stroke="#e6dcbd"] { stroke: #3a3e48; }
 [data-theme="dark"] path[fill="#e6dcbd"] { fill: #3a3e48; }
 [data-theme="dark"] svg[aria-label="Rafeeq"] { filter: drop-shadow(0 0 16px rgb(110 231 200 / 0.3)); }
+@keyframes roam-waddle {
+  0%, 100% { transform: rotate(-6deg) translateY(0); }
+  50% { transform: rotate(6deg) translateY(-7px); }
+}
+.roam-walk { animation: roam-waddle 0.45s ease-in-out infinite; transform-origin: 50% 100%; }
