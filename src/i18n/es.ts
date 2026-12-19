@@ -235,4 +235,5 @@ export const es: Partial<Record<Key, string>> = {
   focusMsgNone: 'Empieza una sesión hoy y construye tu racha.',
   focusMsgKeep: 'Tu racha es de {n} días. Una sesión hoy la mantiene viva.',
   focusMsgDone: 'Sesión de hoy terminada. Tu racha está a salvo.',
+    inbox: 'Bandeja de entrada (sin proyecto)',
 }

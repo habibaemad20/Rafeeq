@@ -11,11 +11,14 @@
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet" />
   <meta name="color-scheme" content="light dark" />
 <script>
-  try {
-    var p = localStorage.getItem('theme') || 'system';
-    var dark = p === 'dark' || (p === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
-    document.documentElement.dataset.theme = dark ? 'dark' : 'light';
-  } catch (e) {}
+  (function () {
+    try {
+      var v = localStorage.getItem('theme');
+      var pref = v === 'light' || v === 'dark' || v === 'system' ? v : 'light';
+      var dark = pref === 'dark' || (pref === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
+      document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    } catch (e) {}
+  })();
 </script>
   </head>
   <body>

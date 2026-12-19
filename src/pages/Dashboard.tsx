@@ -69,8 +69,8 @@ export default function Dashboard() {
   function quickAdd(e: FormEvent) {
     e.preventDefault()
     const v = title.trim()
-    if (!v || !projects[0]) return
-    addTask({ projectId: projects[0].id, title: v })
+    if (!v) return
+    addTask({ projectId: '', title: v })
     setTitle('')
   }
 
@@ -130,11 +130,10 @@ export default function Dashboard() {
           className="field"
           value={title}
           onChange={(e) => setTitle(e.target.value)}
-          placeholder={projects[0] ? t('quickAddPh') : t('noProjects')}
-          disabled={!projects[0]}
+          placeholder={t('quickAddPh')}  
           aria-label={t('quickAddPh')}
         />
-        <button className="btn inline-flex items-center gap-1" disabled={!projects[0]}>
+        <button className="btn inline-flex items-center gap-1" >
           <Plus size={18} /> {t('add')}
         </button>
       </form>

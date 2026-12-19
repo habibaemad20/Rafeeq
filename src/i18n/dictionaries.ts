@@ -237,6 +237,7 @@ export const ar = {
   focusMsgNone: 'ابدأ جلسة اليوم وابنِ ستريكك.',
   focusMsgKeep: 'ستريكك {n} أيام. جلسة اليوم تحافظ عليه.',
   focusMsgDone: 'أنجزت جلسة اليوم. ستريكك في أمان.',
+    inbox: 'صندوق الوارد (بدون مشروع)',
 }
 
 export type Key = keyof typeof ar
@@ -485,6 +486,7 @@ export const en: Record<Key, string> = {
   focusMsgNone: 'Start a session today and build your streak.',
   focusMsgKeep: 'Your streak is {n} days. A session today keeps it alive.',
   focusMsgDone: 'Done for today. Your streak is safe.',
+    inbox: 'Inbox (no project)',
 }
 
 export const dictionaries: Record<Lang, Partial<Record<Key, string>>> = { ar, en, fr, es }

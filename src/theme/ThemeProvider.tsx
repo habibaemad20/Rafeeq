@@ -6,12 +6,12 @@ import type { Pref, Theme } from './context'
 const query = '(prefers-color-scheme: dark)'
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
-  const [pref, setPref] = useState<Pref>(() => {
+   const [pref, setPref] = useState<Pref>(() => {
     try {
       const v = localStorage.getItem('theme')
-      return v === 'light' || v === 'dark' ? v : 'system'
+      return v === 'light' || v === 'dark' || v === 'system' ? v : 'light'
     } catch {
-      return 'system'
+      return 'light'
     }
   })
   const [systemDark, setSystemDark] = useState(() => window.matchMedia(query).matches)

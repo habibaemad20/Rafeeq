@@ -33,7 +33,7 @@ export default function Tasks() {
       (x) =>
         (f.status === '' || x.status === +f.status) &&
         (f.priority === '' || x.priority === +f.priority) &&
-        (!f.project || x.projectId === f.project) &&
+        (!f.project || (f.project === 'inbox' ? !x.projectId : x.projectId === f.project)) &&
         (!f.overdue || isOverdue(x)) &&
         (f.due === '' || (f.due === 'today' ? x.due === todayISO() : !!x.due && x.due <= addDays(7))) &&
         x.title.toLowerCase().includes(query),
@@ -65,6 +65,7 @@ export default function Tasks() {
         </select>
         <select className="field w-auto" aria-label={t('project')} value={f.project} onChange={(e) => upd({ project: e.target.value })}>
           <option value="">{t('allProjects')}</option>
+                    <option value="inbox">{t('inbox')}</option>
           {projects.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
         </select>
         <select className="field w-auto" aria-label={t('due')} value={f.due} onChange={(e) => upd({ due: e.target.value })}>
@@ -97,7 +98,7 @@ export default function Tasks() {
                   <td className="px-3 py-2">
                     <span className="flex items-center gap-2">
                       <span className="size-3 rounded-full border border-slate" style={{ background: p?.color }} />
-                      {p?.name}
+                      {p?.name ?? t('inbox')}
                     </span>
                   </td>
                   <td className="px-3 py-2"><span className="chip">{t(statusKey[x.status])}</span></td>

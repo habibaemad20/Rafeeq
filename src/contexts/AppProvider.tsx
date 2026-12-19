@@ -22,7 +22,7 @@ interface ProjectRow {
 interface TaskRow {
   id: string
   user_id: string
-  project_id: string
+  project_id: string | null
   title: string
   status: number
   priority: number
@@ -44,7 +44,7 @@ const toProject = (r: ProjectRow): Project => ({
 const toTask = (r: TaskRow): Task => ({
   id: r.id,
   userId: r.user_id,
-  projectId: r.project_id,
+  projectId: r.project_id ?? '',
   title: r.title,
   status: r.status as Status,
   priority: r.priority as Priority,
@@ -262,7 +262,7 @@ const { data } = supabase.auth.onAuthStateChange((event, session) => {
       void run(
         supabase.from('tasks').insert({
           id,
-          project_id: x.projectId,
+          project_id: x.projectId || null,
           title: x.title,
           status,
           priority,
@@ -287,7 +287,7 @@ const { data } = supabase.auth.onAuthStateChange((event, session) => {
           .from('tasks')
           .update({
             ...rest,
-            ...(projectId === undefined ? {} : { project_id: projectId }),
+            ...(projectId === undefined ? {} : { project_id: projectId || null }),
             ...(due === undefined ? {} : { due: due || null }),
             ...(done === undefined ? {} : { completed_at: done ? ts : null }),
           })
@@ -315,8 +315,8 @@ const { data } = supabase.auth.onAuthStateChange((event, session) => {
           return { ...p, id, userId: user.id, createdAt: ts, updatedAt: ts }
         })
         const ks = d.tasks
-          .filter((x) => ids.has(x.projectId))
-          .map((x) => ({ ...x, id: uid(), userId: user.id, projectId: ids.get(x.projectId)! }))
+          .filter((x) => !x.projectId || ids.has(x.projectId))
+          .map((x) => ({ ...x, id: uid(), userId: user.id, projectId: x.projectId ? ids.get(x.projectId)! : '' }))
         setProjects((s) => [...s, ...ps])
         setTasks((s) => [...s, ...ks])
         void (async () => {
